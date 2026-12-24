@@ -31,11 +31,14 @@ On Apple platforms the manifest also declares at least version 27 for each platf
 platforms: [.macOS("27.0"), .iOS("27.0")]
 ```
 
-SwiftPM names a package by the last part of its URL, so the `package:` name changes in every product the manifest takes from it. Where another dependency still takes `https://github.com/apple/swift-atomics`, the root package also sets a mirror, and SwiftPM fetches this fork in its place:
+SwiftPM names a package by the last part of its URL, so the `package:` name changes in every product the manifest takes from it. Where another dependency still takes Apple's package, the root package also sets a mirror, and SwiftPM fetches this fork in its place. A mirror holds for one spelling of the address, and packages use both, so set both:
 
 ```sh
 swift package config set-mirror --original https://github.com/apple/swift-atomics --mirror https://github.com/rule-forks/apple-swift-atomics
+swift package config set-mirror --original https://github.com/apple/swift-atomics.git --mirror https://github.com/rule-forks/apple-swift-atomics
 ```
+
+A dependency that names a version of the upstream then takes this fork's `main` as well, because the root package names that branch. A scratch package on Linux with Swift 6.4.4 that also takes Apple's swift-nio 2.106.1 proved these lines on 24 December 2026: with the mirrors it builds and runs, and without them SwiftPM refuses two packages with the same target.
 
 Name the branch `main`: there are no version tags until rule.codes' packages have theirs. It builds with Swift 6.4 for Linux and for macOS, iOS, tvOS, watchOS and visionOS 27.
 
