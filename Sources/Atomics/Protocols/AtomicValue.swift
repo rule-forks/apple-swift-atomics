@@ -1,4 +1,4 @@
-//===----------------------------------------------------------------------===//
+// ===----------------------------------------------------------------------===//
 //
 // This source file is part of the Swift Atomics open source project
 //
@@ -8,12 +8,10 @@
 // See https://swift.org/LICENSE.txt for license information
 // See https://swift.org/CONTRIBUTORS.txt for the list of Swift project authors
 //
-//===----------------------------------------------------------------------===//
+// ===----------------------------------------------------------------------===//
 
-/// A type that supports atomic operations through a separate atomic storage
-/// representation.
+// Changed by rule-forks from the original. The changes are in the history of this repository.
+
 public protocol AtomicValue {
-  /// The atomic storage representation for this value.
-  associatedtype AtomicRepresentation: AtomicStorage
-  /* where Self is a subtype of AtomicRepresentation.Value */
+    associatedtype AtomicRepresentation: AtomicStorage
 }

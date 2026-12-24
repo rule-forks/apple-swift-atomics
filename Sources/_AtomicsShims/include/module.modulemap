@@ -1,3 +1,4 @@
 module _AtomicsShims {
   header "_AtomicsShims.h"
+  header "_AtomicsReferences.h"
 }
