@@ -4,7 +4,7 @@ import Atomics
 import Testing
 
 @Suite
-struct `Strong references of the fork` {
+struct `Reference Tests` {
     @Test
     func `the storage has the size and the alignment of the original`() {
         #expect(MemoryLayout<AtomicReferenceStorage<Leaf>>.size == 2 * MemoryLayout<UInt>.size)
