@@ -1,4 +1,4 @@
-# apple-swift-atomics
+# swift-atomics
 
 Building this package gives a work under the AGPL 3.0 (`LICENSE`) or under rule.codes' commercial licence, sold at https://rule.codes.
 
@@ -21,8 +21,8 @@ Swift's own module `Synchronization` has the same instructions, and this package
 .product(name: "Atomics", package: "swift-atomics")
 
 // This fork
-.package(url: "https://github.com/rule-forks/apple-swift-atomics", branch: "main")
-.product(name: "Atomics", package: "apple-swift-atomics")
+.package(url: "https://github.com/rule-forks/swift-atomics", branch: "main")
+.product(name: "Atomics", package: "swift-atomics")
 ```
 
 On Apple platforms the manifest also declares at least version 27 for each platform it builds for, because this package does:
@@ -31,14 +31,14 @@ On Apple platforms the manifest also declares at least version 27 for each platf
 platforms: [.macOS("27.0"), .iOS("27.0")]
 ```
 
-SwiftPM names a package by the last part of its URL, so the `package:` name changes in every product the manifest takes from it. Where another dependency still takes Apple's package, the root package also sets a mirror, and SwiftPM fetches this fork in its place. A mirror holds for one spelling of the address, and packages use both, so set both:
+SwiftPM names a package by the last part of its URL, which is the same for this fork and for Apple's package, so the `package:` names stay and only the URL changes. Where another dependency still takes `https://github.com/apple/swift-atomics`, the root package also sets a mirror, and SwiftPM fetches this fork in its place. SwiftPM reads the address with `.git` at its end as another one, so there is a line for each form:
 
 ```sh
-swift package config set-mirror --original https://github.com/apple/swift-atomics --mirror https://github.com/rule-forks/apple-swift-atomics
-swift package config set-mirror --original https://github.com/apple/swift-atomics.git --mirror https://github.com/rule-forks/apple-swift-atomics
+swift package config set-mirror --original https://github.com/apple/swift-atomics --mirror https://github.com/rule-forks/swift-atomics
+swift package config set-mirror --original https://github.com/apple/swift-atomics.git --mirror https://github.com/rule-forks/swift-atomics
 ```
 
-A dependency that names a version of the upstream then takes this fork's `main` as well, because the root package names that branch. A scratch package on Linux with Swift 6.4.4 that also takes Apple's swift-nio 2.106.1 proved these lines on 24 December 2026: with the mirrors it builds and runs, and without them SwiftPM refuses two packages with the same target.
+A dependency that names a version of the upstream then takes this fork's `main` as well, because the root package names that branch. A scratch package on Linux with Swift 6.4.4 that also takes Apple's swift-nio 2.106.1 proved these lines on 25 December 2026: with both mirrors it builds and runs. Without them it builds with this fork as well, but SwiftPM warns that two addresses give one package name and that a later version will refuse this.
 
 Name the branch `main`: there are no version tags until rule.codes' packages have theirs. It builds with Swift 6.4 for Linux and for macOS, iOS, tvOS, watchOS and visionOS 27.
 

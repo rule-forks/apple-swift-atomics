@@ -3,7 +3,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "apple-swift-atomics",
+    name: "swift-atomics",
     platforms: [
         .macOS(.v27),
         .iOS(.v27),
